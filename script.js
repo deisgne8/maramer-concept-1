@@ -726,6 +726,12 @@ if (processSection && processDetail && processBackground && processSteps.length)
     index === 0 ? processDetail : detailTemplate.cloneNode(true),
   ));
 
+  const processLineObserver = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-in-view", entry.isIntersecting)),
+    { threshold: 0.2 },
+  );
+  processCards.forEach((card) => processLineObserver.observe(card));
+
   let activeProcessIndex = 0;
   const setProcessState = (index) => {
     activeProcessIndex = index;
